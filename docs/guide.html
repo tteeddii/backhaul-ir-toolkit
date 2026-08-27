@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<title>تانل ایران–خارج با Backhaul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&family=Noto+Kufi+Arabic:wght@600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+:root{
+  --paper:#F4F6F9; --surface:#FFFFFF; --surface-2:#EDF1F6;
+  --ink:#111820; --ink-2:#3A4653; --muted:#6B7787;
+  --line:#D8DFE8; --line-soft:#E7ECF2;
+  --blue:#1B57C9; --blue-soft:#E3EBFB;
+  --teal:#0B8C7D; --teal-soft:#DCF1EE;
+  --rust:#A9501C; --rust-soft:#F7E9DE;
+  --grid:rgba(27,87,201,.06);
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D1218; --surface:#141C25; --surface-2:#1B2531;
+    --ink:#E6ECF3; --ink-2:#BAC6D3; --muted:#8593A3;
+    --line:#26323F; --line-soft:#1E2833;
+    --blue:#6FA3FF; --blue-soft:#16263F;
+    --teal:#41C9B4; --teal-soft:#0F2B29;
+    --rust:#E0975E; --rust-soft:#2E2117;
+    --grid:rgba(111,163,255,.07);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1218; --surface:#141C25; --surface-2:#1B2531;
+  --ink:#E6ECF3; --ink-2:#BAC6D3; --muted:#8593A3;
+  --line:#26323F; --line-soft:#1E2833;
+  --blue:#6FA3FF; --blue-soft:#16263F;
+  --teal:#41C9B4; --teal-soft:#0F2B29;
+  --rust:#E0975E; --rust-soft:#2E2117;
+  --grid:rgba(111,163,255,.07);
+}
+
+*{box-sizing:border-box}
+body{
+  direction:rtl;
+  margin:0;
+  background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  color:var(--ink);
+  font-family:"Vazirmatn",system-ui,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 96px}
+
+/* ---------- header ---------- */
+header.hd{padding:56px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--blue);direction:ltr;text-align:right;margin:0 0 14px;
+}
+h1{
+  font-family:"Noto Kufi Arabic","Vazirmatn",sans-serif;font-weight:800;
+  font-size:clamp(29px,5.2vw,46px);line-height:1.35;letter-spacing:-.01em;
+  margin:0 0 14px;text-wrap:balance;
+}
+.lede{font-size:17.5px;color:var(--ink-2);max-width:62ch;margin:0 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--line);border-radius:7px;
+  padding:7px 12px;font-size:13.5px;color:var(--ink-2);
+}
+.chip code{font-size:12.5px}
+.chip .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dot-ir{background:var(--rust)} .dot-kh{background:var(--teal)}
+
+/* ---------- sections ---------- */
+section{padding-top:52px}
+h2{
+  font-family:"Noto Kufi Arabic","Vazirmatn",sans-serif;font-weight:600;
+  font-size:24px;line-height:1.5;margin:0 0 6px;text-wrap:balance;
+  display:flex;align-items:baseline;gap:12px;
+}
+h2 .num{
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;
+  color:var(--blue);direction:ltr;flex:none;
+}
+h3{font-family:"Vazirmatn",sans-serif;font-weight:700;font-size:17px;margin:30px 0 8px}
+p{margin:0 0 14px;max-width:68ch;color:var(--ink-2)}
+p strong{color:var(--ink);font-weight:700}
+a{color:var(--blue);text-underline-offset:3px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 22px;max-width:68ch}
+
+code{
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.875em;
+  background:var(--surface-2);border-radius:4px;padding:1.5px 5px;
+  direction:ltr;unicode-bidi:embed;color:var(--ink);
+}
+pre{
+  direction:ltr;text-align:left;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:16px 18px;overflow-x:auto;margin:0 0 16px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.75;
+  color:var(--ink);
+}
+pre code{background:none;padding:0;font-size:inherit}
+.cm{color:var(--muted)}
+.fl{color:var(--blue)}
+.st{color:var(--teal)}
+
+/* ---------- diagram ---------- */
+.figure{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:22px 18px 14px;margin:8px 0 18px;overflow-x:auto;
+}
+.figure svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.figure svg{direction:ltr}
+.figure svg text{font-family:"Vazirmatn",sans-serif}
+.s-box{fill:var(--surface);stroke:var(--line)}
+.s-box2{fill:var(--surface-2);stroke:var(--line)}
+.s-ir{fill:var(--surface);stroke:var(--rust);stroke-width:1.5}
+.s-kh{fill:var(--surface);stroke:var(--teal);stroke-width:1.5}
+.t-ink{fill:var(--ink)} .t-mut{fill:var(--muted)} .t-ir{fill:var(--rust)} .t-kh{fill:var(--teal)} .t-bl{fill:var(--blue)}
+.l-mut{stroke:var(--muted);stroke-width:1.4;fill:none;color:var(--muted)}
+.l-tun{stroke:var(--blue);stroke-width:1.6;fill:none}
+.f-kufi{font-family:"Noto Kufi Arabic","Vazirmatn",sans-serif}
+.t-rtl{direction:rtl}
+.f-mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+figcaption{color:var(--muted);font-size:13px;text-align:center;margin-top:10px}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th,td{padding:11px 16px;text-align:right;border-bottom:1px solid var(--line-soft)}
+thead th{
+  font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;
+  background:var(--surface-2);border-bottom:1px solid var(--line);
+}
+tbody tr:last-child td{border-bottom:none}
+td.mono,th.mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;direction:ltr;text-align:left;font-size:13px}
+td.mono b{color:var(--blue);font-weight:600}
+
+/* ---------- cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:6px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+.card h4{margin:0 0 5px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.card p{margin:0;font-size:13.5px;line-height:1.7;color:var(--muted)}
+
+/* ---------- callouts ---------- */
+.note{
+  border-radius:10px;padding:14px 17px;margin:0 0 16px;font-size:14.5px;line-height:1.75;
+  border:1px solid var(--line);background:var(--surface);
+}
+.note.warn{background:var(--rust-soft);border-color:transparent;color:var(--ink)}
+.note.warn b{color:var(--rust)}
+.note.tip{background:var(--teal-soft);border-color:transparent;color:var(--ink)}
+.note.tip b{color:var(--teal)}
+.note p{margin:0;color:inherit;max-width:none}
+
+/* ---------- step list ---------- */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:40px;margin-bottom:30px}
+ol.steps>li::before{
+  content:counter(s);position:absolute;inset-inline-start:0;top:2px;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--blue-soft);color:var(--blue);
+  font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;
+  display:grid;place-items:center;
+}
+ol.steps>li>h3{margin-top:0}
+ul.plain{margin:0 0 14px;padding-inline-start:20px;color:var(--ink-2)}
+ul.plain li{margin-bottom:5px}
+
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+</style>
+
+<div class="wrap">
+
+<header class="hd">
+  <p class="eyebrow">Backhaul v0.7.2 &nbsp;·&nbsp; 3x-ui &nbsp;·&nbsp; Ubuntu 20/22/24</p>
+  <h1>تانل ایران–خارج با Backhaul</h1>
+  <p class="lede">دو اسکریپت که سرور ایران را با سه ترنسپورت مجزا به سرور خارج تانل می‌کنند و پنل 3x-ui را آماده تحویل می‌دهند. کانفیگ‌ها را خودت در پنل می‌سازی؛ اسکریپت مسیر را می‌سازد.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot dot-ir"></span> سرور ایران — <code>iran-setup.sh</code></span>
+    <span class="chip"><span class="dot dot-kh"></span> سرور خارج — <code>kharej-setup.sh</code></span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="num">01</span> مسیر ترافیک</h2>
+  <p class="sub">کاربر فقط IP سرور ایران را می‌بیند. سرور خارج هیچ پورت اینباندی به بیرون باز نمی‌کند — کلاینت Backhaul ترافیک را روی لوپ‌بک تحویل Xray می‌دهد.</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 760 250" role="img" aria-label="نمودار مسیر: کاربر به سرور ایران، سه تانل به سرور خارج، سپس اینترنت آزاد">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <!-- کاربر -->
+      <g>
+        <rect x="640" y="96" width="106" height="58" rx="9" class="s-box2"/>
+        <text x="693" y="121" text-anchor="middle" font-size="14" class="t-ink">کاربر</text>
+        <text x="693" y="140" text-anchor="middle" font-size="10.5" class="f-mono t-mut">v2rayNG / Hiddify</text>
+      </g>
+
+      <!-- ایران -->
+      <g>
+        <rect x="440" y="80" width="140" height="90" rx="10" class="s-ir"/>
+        <text x="510" y="108" text-anchor="middle" font-size="14" class="f-kufi t-ink">سرور ایران</text>
+        <text x="510" y="128" text-anchor="middle" font-size="10" class="f-mono t-mut">Backhaul SERVER</text>
+        <text x="510" y="148" text-anchor="middle" font-size="9.5" class="f-mono t-ir">2001-20 / 3001-20 / 4001-20</text>
+      </g>
+
+      <!-- خارج -->
+      <g>
+        <rect x="140" y="80" width="150" height="90" rx="10" class="s-kh"/>
+        <text x="215" y="108" text-anchor="middle" font-size="14" class="f-kufi t-ink">سرور خارج</text>
+        <text x="215" y="128" text-anchor="middle" font-size="10" class="f-mono t-mut">Backhaul CLIENT</text>
+        <text x="215" y="148" text-anchor="middle" font-size="10" class="f-mono t-kh">3x-ui &#8594; 127.0.0.1</text>
+      </g>
+
+      <!-- اینترنت -->
+      <g>
+        <rect x="12" y="96" width="80" height="58" rx="9" class="s-box2"/>
+        <text x="52" y="130" text-anchor="middle" font-size="13" class="t-ink">اینترنت</text>
+      </g>
+
+      <!-- پیوندها -->
+      <g class="l-mut">
+        <line x1="586" y1="125" x2="640" y2="125" marker-start="url(#ar)"/>
+        <line x1="98" y1="125" x2="140" y2="125" marker-start="url(#ar)"/>
+      </g>
+
+      <!-- سه تانل -->
+      <g class="l-tun">
+        <path d="M440 100 C 380 100, 350 68, 290 100"/>
+        <path d="M440 125 L 290 125"/>
+        <path d="M440 150 C 380 150, 350 182, 290 150"/>
+      </g>
+      <g class="f-mono t-bl" font-size="10.5" text-anchor="middle">
+        <text x="365" y="72">tcpmux : 3080</text>
+        <text x="365" y="118">ws : 3090</text>
+        <text x="365" y="192">wss : 3443</text>
+      </g>
+      <text x="365" y="224" text-anchor="middle" font-size="11.5" class="t-mut t-rtl">اتصال از خارج به ایران برقرار می‌شود (reverse tunnel)</text>
+    </svg>
+    <figcaption>سه تانل موازی روی سه پورت — اگر یکی روی شبکه‌ات کند شد، همان کانفیگ از پورت دیگر بالا می‌آید.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">02</span> نگاشت پورت‌ها</h2>
+  <p class="sub">این تنها چیزی است که باید حفظ کنی. یک اینباند در پنل می‌سازی، سه ورودی مجزا روی IP ایران می‌گیری.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>اینباند در پنل (سرور خارج)</th>
+          <th class="mono">tcpmux</th>
+          <th class="mono">ws</th>
+          <th class="mono">wss</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">2001</td><td class="mono">IRAN_IP:<b>2001</b></td><td class="mono">IRAN_IP:<b>3001</b></td><td class="mono">IRAN_IP:<b>4001</b></td></tr>
+        <tr><td class="mono">2005</td><td class="mono">IRAN_IP:<b>2005</b></td><td class="mono">IRAN_IP:<b>3005</b></td><td class="mono">IRAN_IP:<b>4005</b></td></tr>
+        <tr><td class="mono">2020</td><td class="mono">IRAN_IP:<b>2020</b></td><td class="mono">IRAN_IP:<b>3020</b></td><td class="mono">IRAN_IP:<b>4020</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>فرمول ساده است: پورت <code>tcpmux</code> همان عدد اینباند است، پورت <code>ws</code> هزار تا بالاتر و پورت <code>wss</code> دو هزار تا بالاتر. بازه پیش‌فرض اینباندها <code>2001–2020</code> است و با <code>--xray-start</code> و <code>--xray-count</code> عوض می‌شود.</p>
+
+  <div class="note warn"><p><b>یادت باشد:</b> Backhaul فقط پورت‌هایی را فوروارد می‌کند که در آرایه <code>ports</code> آمده‌اند. اگر اینباندی بیرون بازه بسازی، تانل آن را رد نمی‌کند. برای اضافه کردن پورت، <code>install</code> را با <code>--xray-count</code> بزرگ‌تر روی هر دو سرور دوباره بزن.</p></div>
+</section>
+
+<section>
+  <h2><span class="num">03</span> نصب</h2>
+  <p class="sub">ترتیب مهم است: اول ایران (توکن را تولید می‌کند)، بعد خارج.</p>
+
+  <ol class="steps">
+    <li>
+      <h3>سرور ایران</h3>
+      <pre><code><span class="cm"># با root وارد شو، اسکریپت را آپلود کن، بعد:</span>
+bash iran-setup.sh install <span class="fl">--kharej-ip</span> <span class="st">1.2.3.4</span></code></pre>
+      <p>در انتها یک <strong>توکن</strong> چاپ می‌شود. کپی‌اش کن — سرور خارج دقیقاً همان را می‌خواهد و به‌جای <code>PASTE_TOKEN_HERE</code> در دستور بعدی می‌نشیند.</p>
+    </li>
+
+    <li>
+      <h3>سرور خارج</h3>
+      <p>اول رکورد <code>A</code> دامنه‌ات (مثلاً <code>panel.example.com</code>) را به IP سرور خارج وصل کن، بعد:</p>
+      <pre><code>bash kharej-setup.sh install \
+  <span class="fl">--iran-ip</span> <span class="st">5.6.7.8</span> \
+  <span class="fl">--token</span> <span class="st">PASTE_TOKEN_HERE</span> \
+  <span class="fl">--panel-domain</span> <span class="st">panel.example.com</span> \
+  <span class="fl">--email</span> <span class="st">you@example.com</span></code></pre>
+      <p>آدرس پنل، یوزرنیم و پسورد در انتها چاپ می‌شود. هر وقت خواستی: <code>x-ui settings</code></p>
+    </li>
+
+    <li>
+      <h3>کانفیگ در پنل</h3>
+      <p>وارد پنل شو، <strong>Inbounds → Add Inbound</strong>:</p>
+      <ul class="plain">
+        <li>Protocol: <code>vless</code> · Port: عددی از بازه <code>2001–2020</code></li>
+        <li>Listen IP را خالی بگذار</li>
+        <li>Security: <code>reality</code> · Flow: <code>xtls-rprx-vision</code></li>
+        <li>Dest/SNI: یک دامنه سالم و پرترافیک — <code>www.datadoghq.com:443</code> یا <code>dl.google.com:443</code></li>
+      </ul>
+      <p>بعد لینک را بگیر و آدرسش را با <strong>IP ایران و پورت متناظر</strong> عوض کن. یا در تنظیمات اینباند «External Proxy» اضافه کن تا پنل خودش لینک‌ها را با IP ایران بسازد.</p>
+    </li>
+  </ol>
+
+  <div class="note tip"><p><b>چرا Reality؟</b> دامنه و گواهی لازم ندارد، پس از داخل تانل هم بی‌دردسر کار می‌کند. دامنه‌ای که دادی فقط برای گواهی معتبر خودِ پنل مصرف می‌شود.</p></div>
+</section>
+
+<section>
+  <h2><span class="num">04</span> مدیریت روزمره</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th class="mono">دستور</th><th>کار</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">status</td><td>وضعیت سه سرویس و پورت‌های در حال شنود</td></tr>
+        <tr><td class="mono">restart</td><td>ری‌استارت هر سه تانل</td></tr>
+        <tr><td class="mono">logs ws</td><td>لاگ زنده یک ترنسپورت (<code>tcpmux</code> · <code>ws</code> · <code>wss</code>)</td></tr>
+        <tr><td class="mono">show</td><td>نمایش کانفیگ‌های TOML (فقط ایران)</td></tr>
+        <tr><td class="mono">panel</td><td>یوزر و پسورد پنل (فقط خارج)</td></tr>
+        <tr><td class="mono">summary</td><td>خلاصه اتصال و جدول پورت‌ها</td></tr>
+        <tr><td class="mono">uninstall</td><td>حذف کامل تانل‌ها</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>اجرای بدون آرگومان — <code>bash iran-setup.sh</code> — منوی تعاملی می‌دهد.</p>
+</section>
+
+<section>
+  <h2><span class="num">05</span> چه چیزی از قبل تنظیم شده</h2>
+  <p class="sub">این‌ها را لازم نیست دستی بزنی؛ اسکریپت انجامشان می‌دهد.</p>
+  <div class="grid">
+    <div class="card"><h4>BBR و تیونینگ TCP</h4><p>الگوریتم BBR با صف‌بندی fq، بافرهای ۶۴ مگابایتی، <code>tcp_mtu_probing</code> و <code>tcp_fastopen</code> روی هر دو سرور.</p></div>
+    <div class="card"><h4>یک میلیون فایل‌دیسکریپتور</h4><p><code>LimitNOFILE=1048576</code> روی سرویس‌ها و <code>fs.file-max</code> بالا — برای وقتی کاربرها زیاد می‌شوند.</p></div>
+    <div class="card"><h4>واچ‌داگ هر ۶۰ ثانیه</h4><p>تایمر systemd سرویس‌ها و پورت‌های شنود را چک می‌کند؛ اگر تانل مرد یا هنگ کرد، خودکار بالا می‌آید.</p></div>
+    <div class="card"><h4>پورت تانل فقط از IP خارج</h4><p>روی سرور ایران، <code>3080/3090/3443</code> فقط برای IP سرور خارج باز است. اسکن ایرانی چیزی نمی‌بیند.</p></div>
+    <div class="card"><h4>اینباندها فقط روی لوپ‌بک</h4><p>سرور خارج هیچ پورت Xray به بیرون باز نمی‌کند، پس Active Probing جایی برای زدن ندارد.</p></div>
+    <div class="card"><h4>پنل با مسیر تصادفی</h4><p>یوزر و پسورد تصادفی و مسیر وب ۱۴ کاراکتری، به‌جای پیش‌فرض‌های شناخته‌شده. پنل Backhaul هم خاموش است.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span> وقتی کار نکرد</h2>
+
+  <h3>تانل اصلاً بالا نمی‌آید</h3>
+  <pre><code><span class="cm"># روی ایران</span>
+bash iran-setup.sh logs tcpmux
+ss -ltnp | grep backhaul
+
+<span class="cm"># روی خارج</span>
+bash kharej-setup.sh logs tcpmux</code></pre>
+  <p>سه علت رایج، به همین ترتیب: توکن دو طرف یکی نیست · پورت تانل در پنل هاستینگ (نه ufw) بسته است · IP طرف مقابل اشتباه وارد شده.</p>
+
+  <h3>تانل وصل است ولی کانفیگ کار نمی‌کند</h3>
+  <p>پورت اینباند بیرون بازه <code>2001–2020</code> است. <code>bash iran-setup.sh show</code> بزن و آرایه <code>ports</code> را نگاه کن.</p>
+
+  <h3>یکی از سه مسیر کند شد</h3>
+  <p>همان اینباند را از پورت دیگر امتحان کن — <code>X</code>، <code>X+1000</code>، <code>X+2000</code>. فیلترینگ معمولاً روی یک الگو کار می‌کند نه هر سه؛ به همین دلیل هر سه ترنسپورت همزمان بالا هستند.</p>
+
+  <h3>ترافیک UDP</h3>
+  <p>از این تانل عبور نمی‌کند. VLESS TCP و Reality کاملاً TCP هستند و مشکلی ندارند، ولی Hysteria و TUIC از این مسیر بالا نمی‌آیند.</p>
+</section>
+
+<section>
+  <h2><span class="num">07</span> چرا Backhaul</h2>
+  <p class="sub">گزینه‌های موجود روی گیت‌هاب قبل از نوشتن بررسی شدند.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>پروژه</th><th>نتیجه</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">Musixal/Backhaul</td><td><strong>انتخاب شد.</strong> هشت ترنسپورت، مالتی‌پلکس، connection pool، نگاشت انعطاف‌پذیر پورت، تک‌فایل Go بدون وابستگی. دقیقاً برای همین سناریو نوشته شده.</td></tr>
+        <tr><td class="mono">rapiz1/rathole</td><td>سریع و سبک، ولی مالتی‌پلکس و <code>ws/wss</code> ندارد و نگاشت پورتش محدودتر است.</td></tr>
+        <tr><td class="mono">radkesvat/WaterWall</td><td>خیلی قدرتمند و ماژولار، ولی کانفیگ JSON پیچیده و نگهداری سخت‌تر — برای شروع اضافه است.</td></tr>
+        <tr><td class="mono">FRP · GOST · Chisel</td><td>ابزار عمومی NAT traversal‌اند، نه ساخته‌شده برای عبور از DPI.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>کانفیگ‌های تولیدی اسکریپت با همین باینری v0.7.2 تست شدند: هر دو مسیر <code>tcpmux</code> و <code>wss</code> (با گواهی self-signed) ترافیک را سالم رد کردند.</p>
+</section>
+
+<footer>
+  اگر خواستی بعداً مدیریت گرافیکی داشته باشی، <code>zZedix/Smite</code> یک وب‌یو‌آی روی همین Backhaul است.
+</footer>
+
+</div>
+
+</body>
+</html>

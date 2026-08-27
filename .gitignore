@@ -1,0 +1,6 @@
+*.bak
+*.bak.*
+*.log
+*.toml
+*.zip
+.DS_Store
